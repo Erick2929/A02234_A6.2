@@ -113,7 +113,8 @@ class Hotel:
         print(f"Available Rooms: {available}")
         return hotel
 
-    def modify_hotel_info(self, hotel_id, name=None, location=None, rooms=None):
+    def modify_hotel_info(self, hotel_id, name=None,
+                          location=None, rooms=None):
         """
         Modify hotel information.
 

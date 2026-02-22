@@ -1,4 +1,5 @@
 """Unit tests for the Customer class."""
+# pylint: disable=protected-access,invalid-name
 import unittest
 import os
 from customer import Customer

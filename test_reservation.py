@@ -1,4 +1,5 @@
 """Unit tests for the Reservation class."""
+# pylint: disable=protected-access,invalid-name
 import unittest
 import os
 from reservation import Reservation
@@ -25,7 +26,8 @@ class TestReservation(unittest.TestCase):
 
         # Clear and set up customer manager
         self.reservation.customer_manager.customers = {}
-        self.reservation.customer_manager.DATA_FILE = "data/test_customers.json"
+        cust_file = "data/test_customers.json"
+        self.reservation.customer_manager.DATA_FILE = cust_file
 
         # Create test data
         self.reservation.hotel_manager.create_hotel(
@@ -75,17 +77,19 @@ class TestReservation(unittest.TestCase):
 
     def test_reservation_decreases_available_rooms(self):
         """Test that reservation decreases available rooms."""
-        initial_reserved = self.reservation.hotel_manager.hotels["H001"]["reserved_rooms"]
+        hotels = self.reservation.hotel_manager.hotels
+        initial_reserved = hotels["H001"]["reserved_rooms"]
         self.reservation.create_reservation("C001", "H001")
-        new_reserved = self.reservation.hotel_manager.hotels["H001"]["reserved_rooms"]
+        new_reserved = hotels["H001"]["reserved_rooms"]
         self.assertEqual(new_reserved, initial_reserved + 1)
 
     def test_cancel_reservation_increases_available_rooms(self):
         """Test that cancellation increases available rooms."""
         reservation = self.reservation.create_reservation("C001", "H001")
-        reserved_after_create = self.reservation.hotel_manager.hotels["H001"]["reserved_rooms"]
+        hotels = self.reservation.hotel_manager.hotels
+        reserved_after_create = hotels["H001"]["reserved_rooms"]
         self.reservation.cancel_reservation(reservation["reservation_id"])
-        reserved_after_cancel = self.reservation.hotel_manager.hotels["H001"]["reserved_rooms"]
+        reserved_after_cancel = hotels["H001"]["reserved_rooms"]
         self.assertEqual(reserved_after_cancel, reserved_after_create - 1)
 
     # Negative test cases

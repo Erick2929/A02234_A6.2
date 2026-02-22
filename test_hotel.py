@@ -1,7 +1,7 @@
 """Unit tests for the Hotel class."""
+# pylint: disable=protected-access,invalid-name
 import unittest
 import os
-import json
 from hotel import Hotel
 
 
